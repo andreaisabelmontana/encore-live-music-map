@@ -4,8 +4,9 @@ name: Ingest performances
 #
 # This is the answer to the constraint the whole project is built around: a page
 # served from GitHub Pages cannot hold an API key or make a rate limited crawl,
-# so the fetching happens here, on a schedule, and the browser only ever loads a
-# static file. Nothing secret and nothing slow reaches the client.
+# so the fetching happens here, on a schedule, and never in the browser. Nothing
+# secret and nothing slow reaches the client. The app does not load
+# data/performances.json yet, so nothing this job builds is on the map.
 #
 # A cold run makes roughly seventeen hundred requests at one per second. The
 # response cache is restored between runs, so a normal week is far shorter than
