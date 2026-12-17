@@ -89,15 +89,19 @@ flowchart LR
     end
 
     OUT[(data/performances.json)]
-    APP[the browser]
 
     MB --> HTTP
     HTTP --> P1 & P2 & P3
     P1 --> N
     P2 --> N
     P3 --> N
-    N --> K --> OUT --> APP
+    N --> K --> OUT
 ```
+
+For now the pipeline ends at that file. It is validated before the scheduled job
+commits it and again in CI, but the app does not load it yet, so none of it is
+on the map. [Where the moments come from](#where-the-moments-come-from) has what
+the app does load.
 
 Three passes rather than one, because of how the API is shaped. The event search
 returns concerts with a date, a performer and a venue, but no coordinates. The
@@ -124,13 +128,16 @@ follow from that:
 
 ```
 data/moments.json           curated, written by people, carries the stories
-data/performances.json      ingested, packed, rebuilt weekly
   → fetch on boot
   → validateMoment() on every entry, invalid ones dropped and reported
   → merged with your own pins from localStorage
   → stored like counts folded in as deltas, so editing the seed file still shows through
   → the store
 ```
+
+`data/performances.json` is not on this path: `loadMoments()` in `src/main.js`
+fetches only `data/moments.json`. The only other data file the app fetches is
+`data/listening-sample.json`, when someone connects a listening profile.
 
 Like counts for seed moments are stored as a delta rather than an absolute. If
 the seed file later says a moment has 3,000 hearts instead of 2,840, a visitor

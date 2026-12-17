@@ -146,7 +146,8 @@ hold a key even if a faster keyed API existed.
 
 **Choice.** Move the fetching out of the browser entirely. A scheduled workflow
 runs the ingest, validates what it built, and commits the result as a static file
-the page downloads like any other asset.
+that the page can download like any other asset. The page does not load it yet,
+so none of it is on the map.
 
 **Consequences.** The client stays keyless, dependency free and instant, and the
 slow part happens where slowness is free. Any future source that does need a key

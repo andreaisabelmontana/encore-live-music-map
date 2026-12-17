@@ -101,8 +101,8 @@ export function pack(moments, meta = {}) {
  * Rebuild moments from the wire format.
  *
  * Returns an empty array rather than throwing when the bundle is the wrong
- * version or malformed, because the caller is a page load and a missing dataset
- * should cost the curated moments nothing.
+ * version or malformed, so that on a page load a missing dataset would cost the
+ * curated moments nothing. The page does not load the dataset yet.
  *
  * @param {unknown} raw
  * @returns {Moment[]}

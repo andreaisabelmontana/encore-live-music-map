@@ -170,15 +170,15 @@ node scripts/ingest/run.mjs --event-pages 20 --place-pages 20
 
 ## Where the data comes from
 
-The performances are real, and they arrive through a pipeline rather than by
-hand.
+The ingested performances are real, and they arrive through a pipeline rather
+than by hand. The map does not show them yet.
 
 A page served from GitHub Pages cannot hold an API key, and it certainly cannot
 make a rate limited crawl of a public archive while someone waits. So the
 fetching happens at build time. A scheduled workflow runs `npm run ingest`, which
 reads MusicBrainz in three passes, joins them, validates every record against the
-same rules a shared link has to satisfy, packs the result, and commits it. The
-browser only ever downloads a static file.
+same rules a shared link has to satisfy, packs the result, and commits it.
+Nothing in the browser talks to MusicBrainz.
 
 ```
 venues   83,164 places, filtered to those with coordinates, the join key
@@ -199,8 +199,11 @@ Three details are worth opening the code for.
   a dictionary and every performance is four integers pointing into them. Both
   ends of the format live in `src/core/bundle.js` and the round trip is tested.
 
-`data/moments.json` still holds the curated moments, the ones with a story
-attached. Those are written by people. The ingested set is what they sit on.
+`data/moments.json` holds the curated moments, the ones with a story attached.
+Those are written by people, and apart from the ones you pin yourself, they are
+the only moments on the map. The ingested set is built and validated, but the
+app does not load it yet: `loadMoments()` in `src/main.js` fetches only
+`data/moments.json`.
 
 Every moment carries `videoId: null` until someone attaches a clip. A guessed
 YouTube id resolves to the wrong performance, so instead of pretending, a moment
@@ -219,6 +222,7 @@ backend, since OAuth needs a callback the browser cannot fake.
 - [x] Clustering, shareable links, persistent pins, a keyboard path through the app
 - [x] A scheduled ingest of real performances from MusicBrainz
 - [ ] A spatial index and clustering that hold up at the full dataset size
+- [ ] The ingested performances on the map, not only the curated moments
 - [ ] Search that ranks rather than scans
 - [ ] Real listening profiles rather than the sample
 - [ ] Artist view: every show as a timeline and a touring map
